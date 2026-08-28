@@ -6,11 +6,16 @@ const fsUtils = require('./file');
 
 const outputDir = fsUtils.getOutputDir();
 
-function validateLanguages(languages) {
-  if (languages instanceof Array) {
-    return languages;
-  } else if (typeof languages == 'string') {
-    return [languages];   
+/**
+ * Validate an array of strings.
+ * @param {*} arr A string or array of strings
+ * @returns an array
+ */
+function validateArray(arr) {
+  if (arr instanceof Array) {
+    return arr;
+  } else if (typeof arr == 'string') {
+    return [arr];   
   } else {
     return [];
   }
@@ -50,7 +55,7 @@ class ProcessorEn {
    * @param {*} languages A string or array of strings
    */
   constructor(languages = ["English"]) {
-    this.languages = validateLanguages(languages);
+    this.languages = validateArray(languages);
     this.filterLanguages = (this.languages.length != 0);
     this.articleCount = 0;
   }
