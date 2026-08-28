@@ -10,9 +10,8 @@ let articleCount = 0;
 
 exports.processor = (article) => {
   articleCount++;
-  // const collection = (Math.floor(articleCount / 10000) + 1) * 10000;
-  if (articleCount % 100000 === 0) {
-    console.log(`checking in: ${articleCount} articles processed...`);
+  if (articleCount % 100_000 === 0) {
+    console.log(`checking in: ${articleCount.toLocaleString()} articles processed...`);
   }
 
   if ((article.text[0]) &&
