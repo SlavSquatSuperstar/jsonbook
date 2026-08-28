@@ -6,9 +6,6 @@ const fsUtils = require('./file');
 
 const outputDir = fsUtils.getOutputDir();
 
-const languages = validateLanguages(["English"]);
-const filterLanguages = languages.length != 0;
-
 function validateLanguages(languages) {
   if (languages instanceof Array) {
     return languages;
@@ -35,9 +32,6 @@ function getPrefix(title) {
   }
 }
 
-// Keep global to ensure not undefined when piping
-let articleCount = 0;
-
 /**
  * An English Wiktionary processor
  */
@@ -54,6 +48,7 @@ class ProcessorEn {
   constructor(languages = ["English"]) {
     this.languages = validateLanguages(languages);
     this.filterLanguages = (this.languages.length != 0);
+    this.articleCount = 0;
   }
   
   /**
@@ -62,10 +57,11 @@ class ProcessorEn {
    * 
    * @param {Object} article An object filtered from an XML dump.
    */
-  process(article) {
-  articleCount++;
-  if (articleCount % 100_000 === 0) {
-    console.log(` | ${articleCount.toLocaleString()} articles processed...`);
+  // Use arrow function to not lose scope of 'this'
+  process = (article) => {
+    this.articleCount++;
+    if (this.articleCount % 100_000 === 0) {
+      console.log(` | ${this.articleCount.toLocaleString()} articles processed...`);
   }
 
   const topSection = article.text[0];
@@ -77,7 +73,7 @@ class ProcessorEn {
     for (let i=0; i < subSections.length; i++) {
       // Filter by sub-section language
       const secLang = subSections[i].title;
-      if (filterLanguages && !languages.includes(secLang)) {
+        if (this.filterLanguages && !this.languages.includes(secLang)) {
         continue;
       }
 
