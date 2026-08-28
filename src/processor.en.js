@@ -112,14 +112,16 @@ class ProcessorEn {
         subSections: [subSections[i]],
       }];
 
-        const canonTitle = canonicalize(article.title)
+        const canonTitle = canonicalize(article.title);
         const prefix = getPrefix(canonTitle);
       const fPath = `${outputDir}/${secLang}/${prefix}/${article.id}.json`;
       fsUtils.mkDir(fPath, () => json.save(fPath, secArticle));
     }
   } else {
     // Stub (Redirect)
-    const fPath = `${outputDir}/__stubs/${article.id}.json`;
+      const canonTitle = canonicalize(article.title);
+      const prefix = getPrefix(canonTitle);
+      const fPath = `${outputDir}/__stubs;/${prefix}/${article.id}.json`;
     fsUtils.mkDir(fPath, () => json.save(fPath, article));
   }
 };
