@@ -17,18 +17,22 @@ function validateLanguages(languages) {
 }
 
 /**
- * Get the prefix for the given article, which is the first character(s) of the
- * title
+ * Get the sort prefix for the given article, which is the first character
+ * of the title.
  * @param {string} title The article title
  * @returns {string} The prefix
 */
 function getPrefix(title) {
-  const safeTitle = fsUtils.safeFileName(title);
-  if (safeTitle === title) {
-    // Title contains reserved characters
-    return "__reserved";
+  const illegalRe = /[\/\?<>\\:\*\|":\.]/;  // / ? < > \ : * | " .
+  const controlRe = /[\x00-\x1f\x80-\x9f]/; // Unicode C0 and C1
+  const firstChar = title[0];
+
+  if (firstChar.match(illegalRe) ||
+      firstChar.match(controlRe)) {
+    // Prefix is a reserved character
+    return '__reserved';
   } else {
-    return title[0];
+    return firstChar;
   }
 }
 
