@@ -4,6 +4,8 @@
 const json = require('./json');
 const fsUtils = require('./file');
 
+const deburr = require('lodash').deburr;
+
 const outputDir = fsUtils.getOutputDir();
 
 /**
@@ -19,6 +21,21 @@ function validateArray(arr) {
   } else {
     return [];
   }
+}
+
+/**
+ * Canonicalize a title by removing diacritics, splitting ligatures, and
+ * converting to lowercase.
+ * Source: https://stackoverflow.com/questions/990904/remove-accents-diacritics-in-a-string-in-javascript
+ * See also: https://www.unicode.org/reports/tr15/
+ * @param {string} title The article title
+ * @returns 
+ */
+function canonicalize(title) {
+    let canon = title.normalize('NFKD'); // Normalize diacritics and ligatures
+    canon = deburr(canon); // Remove diacritics
+    canon = canon.toLocaleLowerCase(); // Convert to lowercase
+    return canon;
 }
 
 /**
@@ -95,7 +112,8 @@ class ProcessorEn {
         subSections: [subSections[i]],
       }];
 
-      const prefix = getPrefix(article.title);
+        const canonTitle = canonicalize(article.title)
+        const prefix = getPrefix(canonTitle);
       const fPath = `${outputDir}/${secLang}/${prefix}/${article.id}.json`;
       fsUtils.mkDir(fPath, () => json.save(fPath, secArticle));
     }

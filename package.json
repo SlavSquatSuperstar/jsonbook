@@ -25,7 +25,9 @@
   ],
   "author": "Daniel Wang <daniel.liberated@gmail.com> (https://github.com/dan1wang/)",
   "license": "MIT",
-  "dependencies": {},
+  "dependencies": {
+    "lodash": "^4.18.1"
+  },
   "devDependencies": {
     "eslint": "^10.9.1",
     "eslint-config-google": "^0.14.0",
