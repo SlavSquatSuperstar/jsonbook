@@ -8,6 +8,22 @@ const outputDir = fsUtils.getOutputDir();
 
 const language = "English";
 
+/**
+ * Get the prefix for the given article, which is the first character(s) of the
+ * title
+ * @param {string} title 
+ * @returns {string} The prefix
+*/
+function getPrefix(title) {
+  const safeTitle = fsUtils.safeFileName(title);
+  if (safeTitle === title) {
+    // Title contains reserved characters
+    return "__reserved";
+  } else {
+    return title[0];
+  }
+}
+
 let articleCount = 0;
 
 exports.processor = (article) => {
@@ -16,7 +32,7 @@ exports.processor = (article) => {
     console.log(` | ${articleCount.toLocaleString()} articles processed...`);
   }
 
-    const topSection = article.text[0];
+  const topSection = article.text[0];
   if (topSection &&
       topSection['subSections'] &&
       topSection['subSections'].length) {
@@ -38,7 +54,8 @@ exports.processor = (article) => {
         subSections: [subSections[i]],
       }];
 
-      const fPath = `${outputDir}/${secLang}/${article.title[0]}/${article.id}.json`;
+      const prefix = getPrefix(article.title);
+      const fPath = `${outputDir}/${secLang}/${prefix}/${article.id}.json`;
       fsUtils.mkDir(fPath, () => json.save(fPath, secArticle));
     }
   } else {
@@ -46,5 +63,4 @@ exports.processor = (article) => {
     const fPath = `${outputDir}/__stubs/${article.id}.json`;
     fsUtils.mkDir(fPath, () => json.save(fPath, article));
   }
-  // const title = fsUtils.safeFileName(article.title);
 };
