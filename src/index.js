@@ -3,7 +3,8 @@
 
 const parseXmlFile = require('./file').parseXmlFile;
 const parser = require('./parser').parser;
-const processorEn = require('./processor.en').processor;
+const ProcessorEn = require('./processor.en').ProcessorEn;
 
-parser.processorFn = processorEn;
+const processor = new ProcessorEn();
+parser.processorFn = processor.process;
 parseXmlFile('data', '', parser);

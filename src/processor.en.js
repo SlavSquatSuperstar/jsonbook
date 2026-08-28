@@ -35,9 +35,34 @@ function getPrefix(title) {
   }
 }
 
+// Keep global to ensure not undefined when piping
 let articleCount = 0;
 
-exports.processor = (article) => {
+/**
+ * An English Wiktionary processor
+ */
+class ProcessorEn {
+
+  /**
+   * Create a new processor that filters articles by the specified languages to
+   * (default English entries only). If the array of languages is left blank, 
+   * articles will not be filtered (Warning: processing the entire XML dump
+   * will create over 45 GB worth of files).
+   * 
+   * @param {*} languages A string or array of strings
+   */
+  constructor(languages = ["English"]) {
+    this.languages = validateLanguages(languages);
+    this.filterLanguages = (this.languages.length != 0);
+  }
+  
+  /**
+   * Process an article and output a JSON file if the article passes the
+   * language filter.
+   * 
+   * @param {Object} article An object filtered from an XML dump.
+   */
+  process(article) {
   articleCount++;
   if (articleCount % 100_000 === 0) {
     console.log(` | ${articleCount.toLocaleString()} articles processed...`);
@@ -75,3 +100,7 @@ exports.processor = (article) => {
     fsUtils.mkDir(fPath, () => json.save(fPath, article));
   }
 };
+
+}
+
+exports.ProcessorEn = ProcessorEn
