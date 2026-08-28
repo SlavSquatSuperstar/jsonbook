@@ -4,7 +4,7 @@
 const json = require('./json');
 const fsUtils = require('./file');
 
-const tmpDir = fsUtils.getTempDir();
+const outputDir = fsUtils.getOutputDir();
 
 let articleCount = 0;
 
@@ -29,11 +29,11 @@ exports.processor = (article) => {
         text: topSection.text,
         subSections: [subSections[i]],
       }];
-      const fPath = `${tmpDir}/${lang}/${article.title[0]}/${article.id}.json`;
+      const fPath = `${outputDir}/${lang}/${article.title[0]}/${article.id}.json`;
       fsUtils.mkDir(fPath, () => json.save(fPath, article));
     }
   } else {
-    const fPath = `${tmpDir}/__stubs/${article.id}.json`;
+    const fPath = `${outputDir}/__stubs/${article.id}.json`;
     fsUtils.mkDir(fPath, () => json.save(fPath, article));
   }
   // const title = fsUtils.safeFileName(article.title);

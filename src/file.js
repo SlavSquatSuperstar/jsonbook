@@ -3,7 +3,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const sys = require('os');
 const branch = require('git-branch');
 const bgWhite = require('chalk').bgWhite;
 const PassThrough = require('stream').PassThrough;
@@ -127,14 +126,14 @@ function mkDir(fPath, callback) {
 }
 
 /**
- * Get temporary directory
+ * Get output directory
  * @return {string} Directory path
  */
-function getTempDir() {
-  return sys.tmpdir() + '/jsonbook-' + branch.sync();
+function getOutputDir() {
+  return path.resolve('./output');
 }
 
 exports.safeFileName = safeFileName;
 exports.parseXmlFile = parseXmlFile;
 exports.mkDir = mkDir;
-exports.getTempDir = getTempDir;
+exports.getOutputDir = getOutputDir;
