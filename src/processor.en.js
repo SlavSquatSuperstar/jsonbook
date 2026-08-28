@@ -6,12 +6,23 @@ const fsUtils = require('./file');
 
 const outputDir = fsUtils.getOutputDir();
 
-const language = "English";
+const languages = validateLanguages(["English"]);
+const filterLanguages = languages.length != 0;
+
+function validateLanguages(languages) {
+  if (languages instanceof Array) {
+    return languages;
+  } else if (typeof languages == 'string') {
+    return [languages];   
+  } else {
+    return [];
+  }
+}
 
 /**
  * Get the prefix for the given article, which is the first character(s) of the
  * title
- * @param {string} title 
+ * @param {string} title The article title
  * @returns {string} The prefix
 */
 function getPrefix(title) {
@@ -39,9 +50,9 @@ exports.processor = (article) => {
     // Normal Article
     const subSections = topSection.subSections;
     for (let i=0; i < subSections.length; i++) {
-      // Check sub-section language
+      // Filter by sub-section language
       const secLang = subSections[i].title;
-      if (secLang !== language) {
+      if (filterLanguages && !languages.includes(secLang)) {
         continue;
       }
 
