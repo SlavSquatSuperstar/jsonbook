@@ -1,19 +1,16 @@
 # jsonbook
 
-[Wiktionary](https://en.wiktionary.org/) dump in accessible `JSON` format.
+**Jsonbook** parses [English Wiktionary](https://en.wiktionary.org/) dumps into
+human- and machine-readable `JSON` output.
 
-## TL;DR
-
-Just get the files: [Wiktionary dump in `JSON` format][filelink]
-
-## Why
+## Description
 
 The English Wiktionary gracefully provides regular dumps of all its content
-so anyone can easily parse the content for his/her own use. Unfortunately,
+so anyone can easily parse the content for their own use. Unfortunately,
 the _parsing_ part can be daunting and quickly turn any interested developer
 off. This is because:
 
-* The dump file is **very big** (5.5Gb uncompressed)
+* The dump file is **very big** (12G uncompressed)
 * The dump file contains many [other things](doc/dump_stats_en.md).
 * Wiktionary is a _dictionary in English_, not a _English dictionary_, so
   its entries includes a lot of non-English words.
@@ -21,9 +18,10 @@ off. This is because:
 
 In other words, to get to the content you want, you have first filter through
 millions of pages you aren't remotely interested in. Or, you can spam the system
-with lots of API calls.
+with lots of API calls. Click [here](doc/dump_stats_en.md) to read a detailed
+breakdown of the contents of the Wiktionary dump.
 
-## Solution
+## Features
 
 **Jsonbook** helps remove the first road block of your making
 awesome use of the Wiktionary dump. It does the following:
@@ -38,5 +36,19 @@ See a [sample output](doc/sample-output.tar.bz2) of the entry for "gratis".
 Currently it takes about 58 minutes to parse the entire English Wiktionary
 dump on a 2013 MacBook Pro.
 
-[filelink]: https://drive.google.com/open?id=1X83TEseBImv8YXk7GoQOuGQt3qDMbiaI
+## Instructions
+
+1. Install [Node.js](https://nodejs.org/en/download) on your system.
+2. Install the dependencies by running `npm install`.
+3. Download the latest XML dump of the English Wiktionary articles:
+  [`enwiktionary-latest-pages-articles.xml.bz2`][enwiktionary-link].
+4. Extract the `.xml` file and put it inside the `data` directory.
+5. Execute the program using `npm run build`.
+
 [enwiktionary-link]: https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2
+
+## License
+
+This project is a fork of [jsonbook-builder](https://github.com/dan1wang/jsonbook-builder)
+by [dan1wang](https://github.com/dan1wang) and uses the same open-source MIT
+license.
