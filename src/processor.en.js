@@ -6,6 +6,8 @@ const fsUtils = require('./file');
 
 const outputDir = fsUtils.getOutputDir();
 
+const language = "English";
+
 let articleCount = 0;
 
 exports.processor = (article) => {
@@ -21,7 +23,11 @@ exports.processor = (article) => {
     // Normal Article
     const subSections = topSection.subSections;
     for (let i=0; i < subSections.length; i++) {
-      const lang = subSections[i].title;
+      // Check sub-section language
+      const secLang = subSections[i].title;
+      if (secLang !== language) {
+        continue;
+      }
 
       // Save sub-section only
       const secArticle = Object.assign({}, article);
@@ -32,7 +38,7 @@ exports.processor = (article) => {
         subSections: [subSections[i]],
       }];
 
-      const fPath = `${outputDir}/${lang}/${article.title[0]}/${article.id}.json`;
+      const fPath = `${outputDir}/${secLang}/${article.title[0]}/${article.id}.json`;
       fsUtils.mkDir(fPath, () => json.save(fPath, secArticle));
     }
   } else {
