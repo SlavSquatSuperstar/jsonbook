@@ -27,10 +27,10 @@
   "license": "MIT",
   "dependencies": {},
   "devDependencies": {
-    "eslint": "^5.16.0",
-    "eslint-config-google": "^0.12.0",
+    "eslint": "^10.9.1",
+    "eslint-config-google": "^0.14.0",
     "git-branch": "^2.0.1",
-    "sax": "^1.2.4",
-    "standard-version": "^5.0.2"
+    "sax": "^1.6.1",
+    "standard-version": "^9.5.0"
   }
 }
