@@ -1,0 +1,6 @@
+{
+    "outputDir": "output",
+    "languages": ["English"],
+    "canonicalize": true,
+    "overwriteOutputs": true
+}
