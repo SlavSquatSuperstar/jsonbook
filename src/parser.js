@@ -43,7 +43,13 @@ xParser.on('closetag', (node) => {
   if (xPathString === 'mediawiki/page') {
     if (article.ns === 0) {
       if (typeof xParser.processorFn === 'function') {
-        xParser.processorFn(article);
+        try {
+          xParser.processorFn(article);
+        } catch (error) {
+          console.log('\nError: ' + error);
+          console.log(`Article: ${JSON.stringify(article)}`);
+          throw error;
+        }
       }
     }
     article = {};
