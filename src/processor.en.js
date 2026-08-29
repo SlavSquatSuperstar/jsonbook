@@ -47,9 +47,11 @@ function canonicalize(title) {
 function getPrefix(title) {
   const illegalRe = /[\/\?<>\\:\*\|":\.]/;  // / ? < > \ : * | " .
   const controlRe = /[\x00-\x1f\x80-\x9f]/; // Unicode C0 and C1
+  
+  // Sometimes combining diacritics may cause the string to have length 0
   const firstChar = title[0];
-
-  if (firstChar.match(illegalRe) ||
+  if (!firstChar ||
+      firstChar.match(illegalRe) ||
       firstChar.match(controlRe)) {
     // Prefix is a reserved character
     return '__reserved';
