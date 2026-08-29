@@ -4,9 +4,11 @@
 const json = require('./json');
 const fsUtils = require('./file');
 
+const fs = require('fs');
 const deburr = require('lodash').deburr;
 
 const outputDir = fsUtils.getOutputDir();
+const overwriteOutputs = false;
 
 /**
  * Validate an array of strings.
@@ -84,6 +86,13 @@ function getPrefix(title) {
   }
 }
 
+function saveArticle(fPath, article) {
+  // Use can choose to not overwrite existing files
+  if (overwriteOutputs || !fs.existsSync(fPath)) {
+    fsUtils.mkDir(fPath, () => json.save(fPath, article)); 
+  }
+}
+
 /**
  * An English Wiktionary processor
  */
@@ -141,17 +150,17 @@ class ProcessorEn {
         const canonTitle = canonicalize(article.title);
         const prefix = getPrefix(canonTitle);
       const fPath = `${outputDir}/${secLang}/${prefix}/${article.id}.json`;
-      fsUtils.mkDir(fPath, () => json.save(fPath, secArticle));
+        saveArticle(fPath, secArticle);
     }
   } else {
     // Stub (Redirect)
       const canonTitle = canonicalize(article.title);
       const prefix = getPrefix(canonTitle);
-      const fPath = `${outputDir}/__stubs;/${prefix}/${article.id}.json`;
-    fsUtils.mkDir(fPath, () => json.save(fPath, article));
+      const fPath = `${outputDir}/__stubs/${prefix}/${article.id}.json`;
+      saveArticle(fPath, article);
   }
 };
 
 }
 
-exports.ProcessorEn = ProcessorEn
+exports.ProcessorEn = ProcessorEn;
