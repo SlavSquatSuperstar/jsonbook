@@ -24,18 +24,42 @@ function validateArray(arr) {
 }
 
 /**
- * Canonicalize a title by removing diacritics, splitting ligatures, and
- * converting to lowercase.
+ * Canonicalize a title by removing diacritics, splitting ligatures, converting
+ * to lowercase, and eliminating look-alikes.
  * Source: https://stackoverflow.com/questions/990904/remove-accents-diacritics-in-a-string-in-javascript
  * See also: https://www.unicode.org/reports/tr15/
  * @param {string} title The article title
- * @returns 
+ * @returns The canonical title as a string copy
  */
 function canonicalize(title) {
     let canon = title.normalize('NFKD'); // Normalize diacritics and ligatures
     canon = deburr(canon); // Remove diacritics
+    canon = convertSmallCaps(canon); // Convert small caps
     canon = canon.toLocaleLowerCase(); // Convert to lowercase
     return canon;
+}
+
+const caps      = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ';
+const smallCaps = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡʏᴢᴁᴆɶ';
+
+/**
+ * Remove small capital letters from a title and convert them into normal
+ * capital letters.
+ * @param {string} title The article title
+ * @returns The title without small caps as a string copy
+ */
+function convertSmallCaps(title) {
+  var result = [];
+  for (let i = 0; i < title.length; i++) {
+    const ch = title.charAt(i);
+    const idx = smallCaps.indexOf(ch);
+    if (idx == -1) {
+      result.push(ch);
+    } else {
+      result.push(caps.charAt(idx));
+    }
+  }
+  return result.join('');
 }
 
 /**
