@@ -41,10 +41,10 @@ class Settings {
      * @returns 
      */
     static validateBoolean(bool, defaultValue) {
-        if (typeof elem == 'boolean') {
+        if (typeof bool == 'boolean') {
             return bool;
         } else {
-            return defaultValue
+            return defaultValue;
         }
     }
 
@@ -59,7 +59,7 @@ class Settings {
     static validateString(str, defaultValue) {
         if (!str) {
             return defaultValue;
-        } else if (typeof elem == 'string') {
+        } else if (typeof str == 'string') {
             return str;
         } else {
             return String(str);
