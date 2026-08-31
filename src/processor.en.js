@@ -18,15 +18,15 @@ const deburr = require('lodash').deburr;
  * @returns The canonical title as a string copy
  */
 function canonicalize(title) {
-    let canon = title.normalize('NFKD'); // Split ligatures
+    let canon = convertSmallCaps(canon); // Convert small caps
+    canon = canon.normalize('NFKD'); // Split ligatures
     canon = deburr(canon); // Remove diacritics
-    canon = convertSmallCaps(canon); // Convert small caps
     canon = canon.toLocaleLowerCase(); // Convert to lowercase
     return canon;
 }
 
-const caps = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆŒ';
-const smallCaps = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡʏᴢᴁᴆɶ';
+const caps = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆĐŒ';
+const smallCaps = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘꞯʀꜱᴛᴜᴠᴡXʏᴢᴁᴆɶ';
 
 /**
  * Remove small capital letters from a title and convert them into normal
