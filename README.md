@@ -31,10 +31,11 @@ awesome use of the Wiktionary dump. It does the following:
 3. Convert the text to hierarchical tree
 4. Save all the content to individual `JSON` files.
 
-See a [sample output](doc/sample-output.tar.bz2) of the entry for "gratis".
+See a [sample output](doc/sample-output.tar.bz2) of the entries for "gratis".
 
-Currently it takes about 58 minutes to parse the entire English Wiktionary
-dump on a 2013 MacBook Pro.
+As of August 2026, it takes about 15 minutes to parse the entire English Wiktionary
+dump (9M articles) and save all English-language sections (1.4M entries) on an
+8-core Ryzen 7 8xxx series CPU.
 
 ## Instructions
 
