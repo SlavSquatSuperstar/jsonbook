@@ -4,6 +4,6 @@
 const fs = require('fs');
 
 exports.save = (fName, obj) => {
-  const data = JSON.stringify(obj, null, 2);
-  fs.writeFileSync(fName, data);
+    const data = JSON.stringify(obj, null, 2);
+    fs.writeFileSync(fName, data);
 };

@@ -91,7 +91,7 @@ class Settings {
             return newArr;
         } else if (typeof arr == 'string') {
             // A single string
-            return [arr];   
+            return [arr];
         } else {
             // Some other primitive
             return [];
