@@ -47,6 +47,14 @@ dump on a 2013 MacBook Pro.
 
 [enwiktionary-link]: https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2
 
+## Resources
+
+- [Kakiki](https://kaikki.org/) (machine-readable dictionaries)
+- [MediaWiki REST API reference](https://www.mediawiki.org/wiki/API:REST_API/Reference)
+  - Example queries: https://en.wiktionary.org/w/rest.php/v1/page/water/html 
+  (HTML) and https://en.wiktionary.org/w/rest.php/v1/page/water (JSON)
+- [Wiktionary dumps](https://dumps.wikimedia.org/enwiktionary/)
+
 ## License
 
 This project is a fork of [jsonbook-builder](https://github.com/dan1wang/jsonbook-builder)
