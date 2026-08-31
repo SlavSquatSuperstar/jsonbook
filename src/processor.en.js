@@ -95,12 +95,16 @@ class ProcessorEn {
         this.articleCount = 0;
     }
 
-    saveArticle = (fPath, article) => {
-        // Use can choose to not overwrite existing files
+    saveArticle = (article, language) => {
+        const canonTitle = this.canonicalize
+            ? canonicalize(article.title)
+            : article.title;
+        const prefix = getPrefix(canonTitle);
+        const fPath = `${this.outputDir}/${language}/${prefix}/${article.id}.json`;
         if (this.overwriteOutputs || !fs.existsSync(fPath)) {
             fsUtils.mkDir(fPath, () => json.save(fPath, article));
         }
-    };
+    }
 
     /**
      * Process an article and output a JSON file if the article passes the
@@ -136,22 +140,11 @@ class ProcessorEn {
                     text: topSection.text,
                     subSections: [subSections[i]],
                 }];
-
-                const canonTitle = this.canonicalize
-                    ? canonicalize(article.title)
-                    : article.title;
-                const prefix = getPrefix(canonTitle);
-                const fPath = `${this.outputDir}/${secLang}/${prefix}/${article.id}.json`;
-                this.saveArticle(fPath, secArticle);
+                this.saveArticle(secArticle, secLang);
             }
         } else {
             // Stub (Redirect)
-            const canonTitle = this.canonicalize
-                    ? canonicalize(article.title)
-                    : article.title;
-            const prefix = getPrefix(canonTitle);
-            const fPath = `${this.outputDir}/__stubs/${prefix}/${article.id}.json`;
-            this.saveArticle(fPath, article);
+            this.saveArticle(article, '__stubs');
         }
     };
 
