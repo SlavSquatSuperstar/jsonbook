@@ -3,27 +3,11 @@
 
 const json = require('./json');
 const fsUtils = require('./file');
+const Settings = require('./settings').Settings;
 
 const fs = require('fs');
+const path = require('path');
 const deburr = require('lodash').deburr;
-
-const outputDir = fsUtils.getOutputDir();
-const overwriteOutputs = false;
-
-/**
- * Validate an array of strings.
- * @param {*} arr A string or array of strings
- * @returns an array
- */
-function validateArray(arr) {
-    if (arr instanceof Array) {
-        return arr;
-    } else if (typeof arr == 'string') {
-        return [arr];
-    } else {
-        return [];
-    }
-}
 
 /**
  * Canonicalize a title by removing diacritics, splitting ligatures, converting
@@ -86,31 +70,37 @@ function getPrefix(title) {
     }
 }
 
-function saveArticle(fPath, article) {
-    // Use can choose to not overwrite existing files
-    if (overwriteOutputs || !fs.existsSync(fPath)) {
-        fsUtils.mkDir(fPath, () => json.save(fPath, article));
-    }
-}
-
 /**
  * An English Wiktionary processor
  */
 class ProcessorEn {
 
     /**
-     * Create a new processor that filters articles by the specified languages to
-     * (default English entries only). If the array of languages is left blank, 
+     * Create a new processor with the given settings. The settings define
+     * the list of languages to filter articles by, where to save the output
+     * files, whether to canonicalize sort prefixes, and whether to overwrite
+     * existing files. If the array of languages is left blank, 
      * articles will not be filtered (Warning: processing the entire XML dump
      * will create over 45 GB worth of files).
      * 
-     * @param {*} languages A string or array of strings
+     * @param {Settings} settings A settings object
      */
-    constructor(languages = ["English"]) {
-        this.languages = validateArray(languages);
+    constructor(settings = new Settings()) {
+        this.outputDir = path.resolve(settings.outputDir);
+        this.languages = settings.languages;
+        this.canonicalize = settings.canonicalize;
+        this.overwriteOutputs = settings.overwriteOutputs;
+
         this.filterLanguages = (this.languages.length != 0);
         this.articleCount = 0;
     }
+
+    saveArticle = (fPath, article) => {
+        // Use can choose to not overwrite existing files
+        if (this.overwriteOutputs || !fs.existsSync(fPath)) {
+            fsUtils.mkDir(fPath, () => json.save(fPath, article));
+        }
+    };
 
     /**
      * Process an article and output a JSON file if the article passes the
@@ -147,17 +137,21 @@ class ProcessorEn {
                     subSections: [subSections[i]],
                 }];
 
-                const canonTitle = canonicalize(article.title);
+                const canonTitle = this.canonicalize
+                    ? canonicalize(article.title)
+                    : article.title;
                 const prefix = getPrefix(canonTitle);
-                const fPath = `${outputDir}/${secLang}/${prefix}/${article.id}.json`;
-                saveArticle(fPath, secArticle);
+                const fPath = `${this.outputDir}/${secLang}/${prefix}/${article.id}.json`;
+                this.saveArticle(fPath, secArticle);
             }
         } else {
             // Stub (Redirect)
-            const canonTitle = canonicalize(article.title);
+            const canonTitle = this.canonicalize
+                    ? canonicalize(article.title)
+                    : article.title;
             const prefix = getPrefix(canonTitle);
-            const fPath = `${outputDir}/__stubs/${prefix}/${article.id}.json`;
-            saveArticle(fPath, article);
+            const fPath = `${this.outputDir}/__stubs/${prefix}/${article.id}.json`;
+            this.saveArticle(fPath, article);
         }
     };
 

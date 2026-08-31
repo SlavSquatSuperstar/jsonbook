@@ -5,13 +5,25 @@ const fs = require('fs');
 
 const settingsFName = 'settings.json';
 
+/**
+ * Defines the processor behavior. Setting outputDir controls where output
+ * files are saved. Setting languages controls which languages' articles will
+ * be saved (warning: processing the entire XML dump will create over 45 GB 
+ * worth of files). Setting canonicalize controls whether similar-looking
+ * initial characters will be grouped together. Setting overwriteOutputs
+ * controls whether existing files will be replaced.
+ */
 class Settings {
-    constructor(
-        outputDir,       // The JSON file output directory
-        languages,       // The list of languages to filter
-        canonicalize,    // Whether to canonicalize sort prefixes
-        overwriteOutputs // Whether to overwrite existing output files
-    ) {
+
+    /**
+     * 
+     * @param {String}  outputDir        The JSON file output directory (default 'output')
+     * @param {Array}   languages        The list of languages to filter articles by (default 
+     *                                   English-only), or blank for no filtering
+     * @param {Boolean} canonicalize     Whether to canonicalize sort prefixes (default true)
+     * @param {Boolean} overwriteOutputs Whether to overwrite existing output files (default true)
+     */
+    constructor(outputDir, languages, canonicalize, overwriteOutputs) {
         this.outputDir = Settings.validateString(outputDir, 'output');
         this.languages = Settings.validateArray(languages, ['English']);
         this.canonicalize = Settings.validateBoolean(canonicalize, true);
@@ -97,6 +109,7 @@ class Settings {
             return [];
         }
     }
+
 }
 
 // Default settings
