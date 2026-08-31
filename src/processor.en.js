@@ -80,8 +80,7 @@ class ProcessorEn {
      * the list of languages to filter articles by, where to save the output
      * files, whether to canonicalize sort prefixes, and whether to overwrite
      * existing files. If the array of languages is left blank, 
-     * articles will not be filtered (Warning: processing the entire XML dump
-     * will create over 45 GB worth of files).
+     * articles will not be filtered.
      * 
      * @param {Settings} settings A settings object
      */

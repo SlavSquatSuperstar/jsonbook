@@ -8,9 +8,8 @@ const settingsFName = 'settings.json';
 /**
  * Defines the processor behavior. Setting outputDir controls where output
  * files are saved. Setting languages controls which languages' articles will
- * be saved (warning: processing the entire XML dump will create over 45 GB 
- * worth of files). Setting canonicalize controls whether similar-looking
- * initial characters will be grouped together. Setting overwriteOutputs
+ * be saved. Setting canonicalize controls whether similar-looking initial 
+ * characters will be grouped together. Setting overwriteOutputs
  * controls whether existing files will be replaced.
  */
 class Settings {

@@ -43,7 +43,13 @@ dump on a 2013 MacBook Pro.
 3. Download the latest XML dump of the English Wiktionary articles:
   [`enwiktionary-latest-pages-articles.xml.bz2`][enwiktionary-link].
 4. Extract the `.xml` file and put it inside the `data` directory.
-5. Execute the program using `npm run build`.
+5. Modify the `settings.json` file with your desired preferences.
+  - Setting `languages` controls which languages' articles will be saved to the
+  output folder. Leave blank to disable filtering (warning: outputting all
+  articles will create over 45 GB worth of files).
+  - Setting `canonical` to `true` will group entries that start with
+  similar-looking characters (e.g. 'a', 'A', 'á', 'æ', 'ᴀ') together.
+6. Execute the program using `npm run build`.
 
 [enwiktionary-link]: https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-pages-articles.xml.bz2
 
